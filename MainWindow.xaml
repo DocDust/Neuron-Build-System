@@ -1,0 +1,59 @@
+﻿<Window x:Class="NeuronBS.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Char-LSTM Tolstoy" Height="700" Width="1000">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+            <Button x:Name="BtnLoad" Content="Загрузить текст" Width="120" Margin="0,0,8,0" Click="BtnLoad_Click"/>
+            <Button x:Name="BtnTrain" Content="Обучить" Width="100" Margin="0,0,8,0" Click="BtnTrain_Click"/>
+            <Button x:Name="BtnStopTrain" Content="Остановить" Width="100" Margin="0,0,8,0" Click="BtnStopTrain_Click" IsEnabled="False"/>
+            <Button x:Name="BtnGenerate" Content="Генерировать" Width="110" Margin="0,0,8,0" Click="BtnGenerate_Click"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock Text="Seed:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox x:Name="TbSeed" Width="200" Text="Война"/>
+            <TextBlock Text="Длина:" VerticalAlignment="Center" Margin="12,0,6,0"/>
+            <TextBox x:Name="TbLength" Width="60" Text="200"/>
+            <TextBlock Text="Температура:" VerticalAlignment="Center" Margin="12,0,6,0"/>
+            <TextBox x:Name="TbTemperature" Width="60" Text="0,8"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="2" Margin="0,0,0,10">
+            <TextBlock Text="Эпох:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox x:Name="TbEpochs" Width="60" Text="5"/>
+            <CheckBox x:Name="CbEarlyStopping" Content="Ранняя остановка" IsChecked="True"
+                      VerticalAlignment="Center" Margin="12,0,0,0"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="3" Margin="0,0,0,10">
+            <TextBlock Text="Имя модели:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox x:Name="TbModelName" Width="200" Text="my_model"/>
+            <Button x:Name="BtnSave" Content="Сохранить" Width="100" Margin="8,0,8,0" Click="BtnSave_Click"/>
+            <Button x:Name="BtnLoadModel" Content="Загрузить модель" Width="130" Margin="0,0,8,0" Click="BtnLoadModel_Click"/>
+            <Button x:Name="BtnListModels" Content="Список" Width="80" Click="BtnListModels_Click"/>
+        </StackPanel>
+
+        <TextBox x:Name="TbWrite" Grid.Row="4"
+                 AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 IsReadOnly="True" FontFamily="Consolas"/>
+
+        <TextBox x:Name="TbLog" Grid.Row="5"
+                 AcceptsReturn="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 IsReadOnly="True" FontFamily="Consolas"/>
+
+        <TextBlock x:Name="TbStatus" Grid.Row="6" Margin="0,8,0,0" Text="Готово"/>
+    </Grid>
+</Window>
